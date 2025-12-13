@@ -1,8 +1,12 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 
+import vercel from '@astrojs/vercel';
+
 export default defineConfig({
   integrations: [react()],
+  adapter: vercel(),
+  output: 'static',
   site: 'http://localhost:3000',
   image: {
     domains: ['images.unsplash.com', 'via.placeholder.com'],
@@ -12,7 +16,7 @@ export default defineConfig({
   },
   vite: {
     build: {
-      minify: 'terser',
+
       cssMinify: true,
       rollupOptions: {
         output: {
